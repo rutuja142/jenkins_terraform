@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -36,8 +37,8 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    sudo install -m 0644 build/index.html /var/www/html/index.html
-                    sudo systemctl reload nginx
+                    mkdir -p /var/jenkins_home/site
+                    cp build/index.html /var/jenkins_home/site/index.html
                 '''
             }
         }
